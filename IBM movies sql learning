@@ -1,0 +1,132 @@
+USE project_movie_database;
+
+SELECT * FROM movies LIMIT 10;
+USE project_movie_database;
+SHOW TABLES;
+select * from movies;
+select * from directors;
+SELECT COUNT(DISTINCT id) AS total_unique_movies
+FROM movies;
+select * from directors where name in ('james cameron', 'luc besson', 'jhon woo');
+select * from directors where name like '%s';
+SELECT *
+FROM directors
+WHERE name LIKE 's%';
+select gender, count(*) as total_female_directors from directors where gender =1 group by gender ;
+#The first 10th name of a female director
+select * from directors where gender = 1  order by name ASC limit 1
+offset 9;
+# top 3 popular movie
+select title, popularity from movies order by popularity DESC
+limit 3;
+# TOP 3 REVENUE COLLECTED
+SELECT TITLE, revenue from movies order by revenue DESC
+limit 3;
+SELECT title, vote_average
+FROM movies
+WHERE release_date >= '2000-01-01'
+ORDER BY vote_average DESC
+LIMIT 1;
+select title, vote_average
+from movies
+where release_date >= '2000-01-01'
+order by vote_average DESC
+LIMIT 1;
+#SELECT t1.column1, t2.column2 FROM table1 AS t1 INNER JOIN table2 AS t2 ON t1.common_column = t2.common_column WHERE condition
+
+select m.original_title, 
+d.name from movies as m inner join 
+directors as d on  m.director_id = d.id
+WHERE d.name LIKE '%Brenda Chapman%';
+ select * from movies;
+ select * from directors;
+SELECT m.title, d.name
+FROM movies AS m
+INNER JOIN directors AS d
+    ON m.director_id = d.id
+WHERE d.name = 'Brenda Chapman';
+SELECT *
+FROM directors;
+SELECT title, original_title, director_id
+FROM movies
+WHERE director_id = 123;
+SELECT *
+FROM directors
+WHERE name LIKE '%Brenda Chapman%';
+SELECT *
+FROM movies
+WHERE director_id = 4801;
+select * from movies;
+SELECT *
+FROM movies
+WHERE director_id = 4801;
+DESCRIBE movies;
+SELECT
+    m.id,
+    m.title,
+    m.director_id,
+    d.name
+FROM movies m
+LEFT JOIN directors d
+    ON m.director_id = d.id
+LIMIT 10;
+CREATE TABLE merged_movies AS
+SELECT m.title, m.director_id AS id, d.*
+FROM movies m
+JOIN directors d
+ON m.director_id = d.id;
+SELECT m.title, m.director_id AS id, d.name, d.gender, d.department
+FROM movies m
+JOIN directors d
+ON m.director_id = d.id
+SELECT m.title
+FROM movies m
+JOIN directors d
+ON m.director_id = d.id
+WHERE d.name = 'Brenda Chapman';
+
+SELECT
+    m.title,
+    m.director_id AS id,
+    d.name,
+    d.gender,
+    d.department
+FROM movies m
+INNER JOIN directors d
+    ON m.director_id = d.id
+WHERE d.name = 'Brenda Chapman';
+# no record match found for the brenda chapman
+# most movies  done director
+SELECT
+    d.name,
+    COUNT(m.id) AS total_movies
+FROM directors d
+INNER JOIN movies m
+    ON d.id = m.director_id
+GROUP BY d.id, d.name
+ORDER BY total_movies DESC
+LIMIT 1;
+#which director is most bankable
+SELECT
+    d.name,
+    SUM(m.revenue) AS total_revenue
+FROM directors d
+INNER JOIN movies m
+    ON d.id = m.director_id
+GROUP BY d.id, d.name
+ORDER BY total_revenue DESC
+LIMIT 1;
+
+select
+d.name,sum(m.revenue) as total_revenue
+from directors as d inner join movies as m on d.id = m.director_id
+group by d.id, d.name
+order by total_revenue DESC
+limit 1;
+
+select
+d.name, sum(m.revenue) as total_revenue
+from directors as d inner join movies as m on d.id = m.director_id
+group by d.id, d.name
+order by total_revenue DESC
+limit 10;
